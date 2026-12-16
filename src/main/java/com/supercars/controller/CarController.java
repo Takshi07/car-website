@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
 
 import java.util.List;
 
@@ -34,5 +35,34 @@ public class CarController {
     @PostMapping
     public Car addCar(@RequestBody Car car) {
         return carService.saveCar(car);
+    }
+
+    @PutMapping("/{id}")
+    public Car updateCar(@PathVariable Long id, @RequestBody Car updatedCar) {
+
+        // Find the existing car
+        Car existingCar = carService.getCarById(id).orElse(null);
+
+        // Check whether the car exists
+        if (existingCar == null) {
+            return null;
+        }
+
+        // Update the car details
+        existingCar.setBrand(updatedCar.getBrand());
+        existingCar.setModel(updatedCar.getModel());
+        existingCar.setYear(updatedCar.getYear());
+        existingCar.setKilometresDriven(updatedCar.getKilometresDriven());
+        existingCar.setFuelType(updatedCar.getFuelType());
+        existingCar.setPowertrainType(updatedCar.getPowertrainType());
+        existingCar.setTransmission(updatedCar.getTransmission());
+        existingCar.setOwnershipCount(updatedCar.getOwnershipCount());
+        existingCar.setColour(updatedCar.getColour());
+        existingCar.setPrice(updatedCar.getPrice());
+        existingCar.setDescription(updatedCar.getDescription());
+        existingCar.setStatus(updatedCar.getStatus());
+
+        // Save the updated car
+        return carService.saveCar(existingCar);
     }
 }
